@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Little Prince: Philosophical Constellation</title>
+    <!-- Cytoscape Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.23.0/cytoscape.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Ambient Cosmic Background -->
+    <div class="background-layer"></div>
+    <div class="stars"></div>
+
+    <header>
+        <div class="brand">
+            <h1>Le Petit Prince</h1>
+            <span>A Philosophical Constellation</span>
+        </div>
+        <!-- Optional: A small elegant icon or menu could go here -->
+    </header>
+
+    <main>
+        <!-- Left: Interactive Graph Visualization -->
+        <section id="graph-section" class="glass-panel">
+            <div id="cy"></div>
+
+            <!-- Contextual Info Overlay -->
+            <div id="node-info" class="graph-overlay-info">
+                <h4></h4>
+                <p></p>
+            </div>
+        </section>
+
+        <!-- Right: AI Chat Interface -->
+        <section id="chat-section" class="glass-panel">
+            <div class="chat-header">
+                <div class="avatar-ring">🤴</div>
+                <div class="chat-meta">
+                    <h3>Little Prince AI</h3>
+                    <span><i class="status-dot"></i> Online from B612</span>
+                </div>
+            </div>
+
+            <div class="chat-window">
+                <div class="msg bot">
+                    안녕. 내 별에 온 걸 환영해. <br>
+                    여기엔 장미 한 송이와 화산 세 개, 그리고 무수히 많은 질문들이 있어. 무엇이 궁금하니?
+                </div>
+                <!-- Typing Indicator -->
+                <div class="typing-indicator">
+                    <span>•</span><span>•</span><span>•</span>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="suggestion-chips">
+                    <span class="chip">어른들은 왜 그래?</span>
+                    <span class="chip">가장 중요한 건 뭐야?</span>
+                    <span class="chip">길들임이란?</span>
+                    <span class="chip">장미와의 관계</span>
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" id="question-input" placeholder="어린 왕자에게 질문을 던져보세요..." autocomplete="off">
+                    <button id="send-button">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,409 @@
+/* Modern Cosmic Editorial Design */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Nanum+Myeongjo:wght@400;700&display=swap');
+
+:root {
+    /* Palette: Deep Cosmic Night with Luxe Accents */
+    --bg-deep: #0B0E14;
+    --bg-panel: rgba(20, 25, 35, 0.65);
+    --primary-gold: #D4AF37;
+    /* Metallic Gold */
+    --accent-rose: #E05D5D;
+    --text-main: #F4F4F5;
+    --text-sub: #A1A1AA;
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --glow-gold: 0 0 20px rgba(212, 175, 55, 0.2);
+    --font-serif: 'Nanum Myeongjo', serif;
+    /* Philosophical feel */
+    --font-sans: 'Noto Sans KR', sans-serif;
+    /* Clean UI */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sophisticated Background */
+.background-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 15% 50%, rgba(30, 27, 75, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(60, 20, 40, 0.2) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+/* Header: Minimal & Typography-focused */
+header {
+    z-index: 10;
+    padding: 1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-glass);
+    background: rgba(11, 14, 20, 0.8);
+    backdrop-filter: blur(12px);
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: var(--primary-gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: var(--glow-gold);
+}
+
+.brand span {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+
+/* Main Layout: Split Screen with 12px Gap */
+main {
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    padding: 1rem 2.5rem 2rem 2.5rem;
+    gap: 1.5rem;
+    max-width: 1920px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Panel Common Styles */
+.glass-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-glass);
+    border-radius: 2px;
+    /* Cinematic sharp corners or slightly rounded */
+    border-radius: 16px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Left: Visualization (65%) */
+#graph-section {
+    flex: 2;
+    position: relative;
+}
+
+#cy {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+#cy:active {
+    cursor: grabbing;
+}
+
+.graph-overlay-info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    border-left: 3px solid var(--primary-gold);
+    max-width: 300px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.graph-overlay-info.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.graph-overlay-info h4 {
+    font-family: var(--font-serif);
+    color: var(--primary-gold);
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+}
+
+.graph-overlay-info p {
+    font-size: 0.85rem;
+    color: #ddd;
+    line-height: 1.4;
+}
+
+/* Right: Chat Interface (35%) */
+#chat-section {
+    flex: 1.1;
+    min-width: 400px;
+}
+
+.chat-header {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border-glass);
+    background: rgba(255, 255, 255, 0.02);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.avatar-ring {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+}
+
+.chat-meta h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    letter-spacing: 0.5px;
+}
+
+.chat-meta span {
+    font-size: 0.75rem;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+}
+
+/* Messages Area */
+.chat-window {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* Scrollbar styling */
+.chat-window::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-window::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-window::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.msg {
+    max-width: 85%;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 1rem 1.2rem;
+    animation: driftIn 0.4s cubic-bezier(0.21, 1.02, 0.48, 1);
+}
+
+@keyframes driftIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.msg.bot {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px 12px 12px 2px;
+    color: #e2e8f0;
+    font-family: var(--font-serif);
+    /* Philosophical tone */
+}
+
+.msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #4f46e5, #4338ca);
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    border-radius: 12px 12px 2px 12px;
+    color: white;
+    font-weight: 400;
+}
+
+.typing-indicator {
+    font-size: 0.75rem;
+    color: var(--text-sub);
+    margin-left: 1rem;
+    margin-bottom: 1rem;
+    display: none;
+    opacity: 0.7;
+}
+
+.typing-indicator span {
+    display: inline-block;
+    animation: blink 1.4s infinite both;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes blink {
+    0% {
+        opacity: 0.2;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.2;
+    }
+}
+
+/* Input Area */
+.input-area {
+    padding: 1.2rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid var(--border-glass);
+}
+
+.suggestion-chips {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.chip {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-sub);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.chip:hover {
+    background: var(--primary-gold);
+    color: #000;
+    border-color: var(--primary-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#question-input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 1rem 3.5rem 1rem 1.2rem;
+    border-radius: 12px;
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+#question-input:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+#send-button {
+    position: absolute;
+    right: 8px;
+    background: var(--primary-gold);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    color: #0f172a;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s, background 0.2s;
+}
+
+#send-button:hover {
+    background: #facc15;
+    transform: scale(1.05);
+}
+
+@media (max-width: 900px) {
+    main {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    #chat-section {
+        min-width: 0;
+        height: 60vh;
+    }
+}

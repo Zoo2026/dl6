@@ -1,0 +1,50 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix phil: <http://example.org/philosophy#> .
+@prefix plot: <http://example.org/plot#> .
+@prefix ex: <http://example.org/littleprince#> .
+
+# [Hub Node: 어린 왕자] - 그래프의 중심축
+ex:Prince
+    a ex:MainCharacter ;
+    plot:origin ex:AsteroidB612 ;
+    plot:travelsTo ex:PlanetKing, ex:PlanetBusinessman, ex:PlanetGeographer, ex:Earth ;
+    plot:encounters ex:Rose, ex:Fox, ex:Pilot, ex:Snake ;
+    phil:realizes phil:Responsibility, phil:InvisibleEssence .
+
+# [Cluster 1: 출발점과 관계의 시작]
+ex:AsteroidB612
+    a ex:Planet ;
+    ex:contains ex:Baobabs, ex:Volcanoes, ex:Rose .
+
+ex:Rose
+    ex:character "Vain", "Fragile" ;
+    phil:specialTo ex:Prince ;
+    phil:causedBy ex:TimeSpent .  # 어린 왕자가 쏟은 시간이 장미를 특별하게 만듦
+
+# [Cluster 2: 지구에서의 깨달음]
+ex:Fox
+    plot:meets ex:Prince ;
+    phil:teaches phil:Taming ;     # '길들임'이라는 핵심 철학 전수
+    phil:states "가장 중요한 것은 눈에 보이지 않아" .
+
+phil:Taming
+    rdfs:label "길들임" ;
+    phil:creates phil:UniqueBond ; # 서로에게 유일한 존재가 되는 것
+    phil:requires phil:Patience .
+
+# [Cluster 3: 서사의 결말 - 귀환]
+ex:Snake
+    plot:provides ex:Venom ;
+    plot:helps ex:Prince ;
+    plot:goal phil:ReturnToRose . # 육체를 벗어나 장미에게 돌아가는 결말
+
+# [Cluster 4: 어른들의 세계 (비판적 노드)]
+ex:Adults
+    phil:obsessedWith phil:Numbers ;
+    phil:lacks phil:Imagination .
+
+ex:Geographer
+    plot:suggests ex:Earth ;       # 지구로 가보라고 제안한 인물
+    phil:ignores ex:Rose ;         # 장미를 '덧없는 것'으로 치부함
